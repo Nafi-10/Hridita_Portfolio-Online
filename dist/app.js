@@ -2,13 +2,32 @@ const menuToggle = document.querySelector('.menu-toggle');
 const mobileNav = document.querySelector('.mobile-nav');
 const dialog = document.querySelector('.section-dialog');
 const portraitFrame = document.querySelector('.portrait-frame');
+const primaryButton = document.querySelector('.primary-button');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// Remaining sections stay explicit previews until their content is supplied.
 const upcomingSections = {
-  services: { title: 'Made with intention.', description: 'The services section is coming soon. More about Hridita’s fashion design practice will be shared here.' },
-  contact: { title: 'Let’s create together.', description: 'Contact details will be added soon. This portfolio is still taking shape—thank you for being here.' },
+  education: { title: 'A continuing journey.', description: 'The education section is coming soon. Hridita’s studies and learning journey will be shared here.' },
 };
+
+const desktopNav = document.querySelector('.desktop-nav');
+desktopNav.addEventListener('pointermove', (event) => {
+  const bounds = desktopNav.getBoundingClientRect();
+  desktopNav.style.setProperty('--spotlight-x', `${event.clientX - bounds.left}px`);
+  desktopNav.style.setProperty('--spotlight-y', `${event.clientY - bounds.top}px`);
+});
+desktopNav.addEventListener('pointerleave', () => desktopNav.style.setProperty('--spotlight-away', '1'));
+desktopNav.addEventListener('pointerenter', () => desktopNav.style.setProperty('--spotlight-away', '0'));
+
+primaryButton.addEventListener('pointermove', (event) => {
+  if (event.pointerType !== 'mouse') return;
+  const bounds = primaryButton.getBoundingClientRect();
+  primaryButton.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`);
+  primaryButton.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`);
+});
+primaryButton.addEventListener('pointerleave', () => {
+  primaryButton.style.setProperty('--glow-x', '50%');
+  primaryButton.style.setProperty('--glow-y', '50%');
+});
 
 function closeMenu() {
   menuToggle.setAttribute('aria-expanded', 'false');

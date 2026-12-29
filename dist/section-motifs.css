@@ -1,0 +1,86 @@
+/* Quiet, textile-inspired linework adds movement to open space without obscuring the work. */
+.hero,
+.work-preview,
+.about,
+.project-work,
+.education-section,
+.accordion-gallery,
+.blog {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero > *,
+.work-preview > *,
+.about > *,
+.project-work > *,
+.education-section > *,
+.accordion-gallery > *,
+.blog > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero::before,
+.work-preview::before,
+.about::before,
+.project-work::before,
+.education-section::before,
+.accordion-gallery::before,
+.blog::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background-image: url("./assets/textile-motif.svg");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  opacity: .36;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg, #000 0%, #000 12%, #0009 50%, #000 88%, #000 100%);
+  animation: textile-motif-drift 92s linear infinite;
+}
+
+.hero::before { opacity: .29; animation-duration: 112s; }
+.work-preview::before { opacity: .24; animation-duration: 128s; animation-direction: reverse; }
+.about::before { opacity: .23; animation-duration: 146s; }
+.project-work::before { opacity: .28; animation-duration: 118s; animation-direction: reverse; }
+.education-section::before { opacity: .2; animation-duration: 152s; }
+.accordion-gallery::before { opacity: .25; animation-duration: 138s; }
+.blog::before { opacity: .24; animation-duration: 154s; animation-direction: reverse; }
+
+@keyframes textile-motif-drift {
+  from { background-position: 0 0; }
+  to { background-position: 220px 110px; }
+}
+
+/* The contact section already has two oversized rings; let them drift gently as its motif. */
+.contact-section::before { animation: contact-ring-float 18s ease-in-out infinite alternate; }
+.contact-section::after { animation: contact-ring-float 23s ease-in-out -8s infinite alternate-reverse; }
+
+@keyframes contact-ring-float {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(-12px, 10px, 0) rotate(5deg); }
+}
+
+@media (max-width: 680px) {
+  .hero::before,
+  .work-preview::before,
+  .about::before,
+  .project-work::before,
+  .education-section::before,
+  .accordion-gallery::before,
+  .blog::before { opacity: .18; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .work-preview::before,
+  .about::before,
+  .project-work::before,
+  .accordion-gallery::before,
+  .blog::before,
+  .contact-section::before,
+  .contact-section::after { animation: none; }
+}
